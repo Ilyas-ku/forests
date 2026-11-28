@@ -39,7 +39,7 @@ parts = list(geom.geoms) if isinstance(geom, MultiPolygon) else [geom]
 main = max(parts, key=lambda p: p.area)
 # убрать части за антимеридианом и мелкие удалённые острова (только для экстента карты)
 keep = [p for p in parts if (p.centroid.x > 0) == (main.centroid.x > 0) and
-        (p.area > main.area * 0.002 or p.distance(main) < 3)]
+        (p.area > main.area * 0.0005 or p.distance(main) < 3)]
 geom_show = MultiPolygon(keep) if len(keep) > 1 else keep[0]
 minx, miny, maxx, maxy = geom_show.bounds
 step = G * k
